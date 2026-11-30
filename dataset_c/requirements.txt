@@ -1,0 +1,22 @@
+# Python version: 3.9.13
+
+# Data processing
+pandas==1.4.4
+numpy==1.21.5
+openpyxl==3.0.10
+
+# Data collection
+requests==2.31.0
+
+# Machine learning and statistical analysis
+scikit-learn==1.0.2
+scipy==1.9.1
+joblib==1.1.0
+
+# Data visualization
+matplotlib==3.5.2
+seaborn==0.11.2
+
+# Jupyter Notebook environment
+jupyter==1.0.0
+ipykernel==6.15.2

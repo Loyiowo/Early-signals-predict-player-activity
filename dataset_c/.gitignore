@@ -1,0 +1,36 @@
+# macOS system files
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+
+# VS Code local settings
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
+~$*
+
+# Optional live API collection output
+datasetC_live_checkpoint.csv
+
+# Large historical announcement dataset
+/01. rawdata/datasetC_steam_official_6015_checkpoint.csv
