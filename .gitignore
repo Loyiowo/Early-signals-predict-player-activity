@@ -1,0 +1,13 @@
+# PyCharm 和系统自带配置
+.idea/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Python 虚拟环境
+venv/
+.venv/
+env/
+
+# 如果你的 data/ 文件夹里有几百兆的原始大文件不想传，取消下面这行的注释：
+# data/*.xlsx
