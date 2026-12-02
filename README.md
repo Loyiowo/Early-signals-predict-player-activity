@@ -5,6 +5,13 @@
 University of Illinois Urbana-Champaign | Fall 2026  
 **Team 7:** XiaoBei Fan, Ke Fu, PinChen Kuo
 
+## Project Reports
+
+- [Final Project Report (PDF)](report/Final_Report.pdf)
+- [Midterm Project Report (PDF)](report/Midterm_Report.pdf)
+
+---
+
 ## 1. Project Overview
 
 Launching a successful game does not necessarily guarantee sustained player activity. For small game studios with limited resources, understanding which early signals are associated with long-term player activity can help inform post-launch decisions and resource allocation.
@@ -274,7 +281,9 @@ Early-signals-predict-player-activity/
 │   ├── 02. processeddata/
 │   ├── 03. results/
 │   └── notebooks/
-└── IS507team project_doc.pdf
+└── report/
+    ├── Midterm_Report.pdf
+    └── Final_Report.pdf
 ```
 
 ### Detailed Analysis
