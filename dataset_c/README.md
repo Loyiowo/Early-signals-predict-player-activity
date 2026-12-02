@@ -96,7 +96,7 @@ Announcements are classified using a rule-based, multi-label approach.
 
 An announcement may belong to multiple categories.
 
-Following the midterm, the classification rules were refined through additional sample review and evaluated using a separate sample of 100 announcements with AI-assisted reference labels.
+Following the midterm, the classification rules were refined through additional sample review and evaluated on a sample of 100 announcements. Announcements reviewed during the third refinement round were excluded from the validation sample.
 
 ### Classification Validation Results
 
@@ -152,6 +152,24 @@ It achieved a 9.82% reduction in cross-validation MAE and a 5.10% reduction in t
 
 ## 7. Key Findings
 
+### Exploratory Analysis (H3)
+
+Spearman rank correlations were calculated using the refined first-three-month announcement features across 5,001 games.
+
+| Announcement Feature | Spearman Correlation | p-value |
+|---|---:|---:|
+| Total announcements | -0.044 | 0.002 |
+| Game updates | -0.057 | < 0.001 |
+| New content | -0.004 | 0.771 |
+| Events | -0.007 | 0.600 |
+| Promotions | -0.001 | 0.957 |
+
+The Kruskal–Wallis test indicated significant differences across five update frequency groups (H = 25.025, p < 0.001). The median M6/M1 ratio decreased from 0.540 for games with 1–2 updates to 0.424 for games with 11 or more updates.
+
+However, the observed correlations were very weak and do not establish causality. Refining the announcement classification rules did not materially change the findings.
+
+### Predictive Modeling Findings
+
 - Early player decline was the most important predictor in the selected model.
 - Early player activity provided more predictive information than game characteristics or announcement frequency.
 - Removing early player decline increased cross-validation MAE from 0.5689 to 0.6064.
@@ -160,6 +178,14 @@ It achieved a 9.82% reduction in cross-validation MAE and a 5.10% reduction in t
 - Reversing the target ratio to M1/M6 produced a larger relative improvement over its own baseline on the restricted training sample. However, it excluded games with zero sixth-month player activity and was not directly comparable to the primary target.
 
 Overall, the selected model demonstrated modest predictive value, while announcement frequency provided limited additional predictive information under the current modeling framework.
+
+### Extreme-Value Sensitivity
+
+One game in the test set had an M6/M1 ratio of 580 and accounted for approximately 55.3% of the selected model's total absolute error.
+
+This observation was retained in the primary evaluation. Excluding it from the error calculation resulted in approximate MAEs of 0.52 for the median baseline and 0.47 for the selected model, representing a reduction of about 10%.
+
+This is a post hoc sensitivity analysis rather than a model retraining experiment.
 
 ## 8. Repository Structure
 

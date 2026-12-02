@@ -111,10 +111,10 @@ The model results represent **predictive associations rather than causal effects
 ## 8. Repository Structure
 
 ```text
-dataset-a-analysis/
+dataset_a/
 ├── README.md
 ├── 14ridge_model.py
-└── results/
+└── result/
     ├── ridge_summary_final.csv
     ├── ridge_coefficients_final.csv
     ├── ridge_predictions_final.csv
@@ -134,6 +134,24 @@ dataset-a-analysis/
 - `ridge_actual_vs_predicted_final.png` — Actual versus predicted values
 
 ---
+### Reproducibility
+
+Install the required Python libraries:
+
+```bash
+pip install pandas numpy matplotlib scikit-learn openpyxl
+```
+
+From the repository root, run:
+
+```bash
+cd dataset_a
+python 14ridge_model.py
+```
+
+The script uses the original integrated dataset located at `dataset_b/data/final_analysis_dataset.xlsx` and saves its outputs to `dataset_a/result/`.
+
+The file paths were updated during repository integration. The original modeling logic and research results were preserved, but the full analysis has not been rerun after integration.
 
 ## 9. Current Recommendation
 

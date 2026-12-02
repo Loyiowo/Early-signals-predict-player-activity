@@ -6,13 +6,13 @@ This analysis is part of the IS 507 Fall 2026 Team 7 project, *What Makes a Game
 
 The project investigates whether early player activity, static game characteristics, and post-launch announcements can help predict long-term player activity on Steam.
 
-This component focuses on pre-launch static game metadata collection, exploratory statistical testing across game attributes and genres, leakage-free feature engineering, and predictive modeling using exclusively pre-launch product features.
+This component focuses on static game metadata collection, exploratory statistical testing across game attributes and genres, leakage-free feature engineering, and predictive modeling using exclusively static game characteristics.
 
 ## 2. Research Objectives
 
 * Collect official Steam Storefront metadata and SteamSpy community tags for games released between 2020 and 2024.
 * Examine bivariate differences in six-month player retention (`M6_retention`) across pricing models, play modes, Early Access status, and primary genres (H2).
-* Engineer a pure pre-launch static feature set (25 features) completely isolated from post-launch player counts and announcement signals.
+* Engineer a static feature set (25 features) that excludes post-launch player counts and announcement signals.
 * Evaluate regularized linear models (Ridge, Lasso) and L1-loss Random Forest models against median prediction baselines across retention ratios and player scale targets.
 * Quantify the independent predictive power of static product attributes without denominator-sharing artifacts.
 
@@ -87,9 +87,9 @@ To evaluate both relative retention and absolute player scale while addressing r
 3. **Launch Player Scale:** `log1p(M1_AvgPlayers)`
 4. **Six-Month Player Scale:** `log1p(M6_AvgPlayers)`
 
-### Predictor Group (Static Pre-Launch Features Only)
+### Predictor Group (Static Game Features Only)
 
-All post-launch metrics (`M1_AvgPlayers`, `M1_M2_decline`, and 3-month announcement counts) were strictly excluded to eliminate denominator-sharing effects and isolate pre-launch predictive power:
+All post-launch player activity metrics (`M1_AvgPlayers`, `M1_M2_decline`) and 3-month announcement counts were excluded to avoid denominator-sharing effects and isolate the predictive value of static game characteristics:
 
 * **Multi-hot Genre Dummies (10 features):** Pure game genres appearing $\ge 10$ times in the training set (`Action`, `Adventure`, `Casual`, `Indie`, `Massively Multiplayer`, `Racing`, `RPG`, `Simulation`, `Sports`, `Strategy`).
 * **Binary Gameplay & Feature Flags (9 features):** `is_free`, `is_early_access`, `is_singleplayer`, `is_multiplayer`, `is_coop`, `tag_roguelike`, `tag_sandbox_building`, `has_workshop`, `has_full_controller`.
@@ -114,16 +114,17 @@ All post-launch metrics (`M1_AvgPlayers`, `M1_M2_decline`, and 3-month announcem
 
 ## 7. Key Findings
 
-* **Strong Predictive Power for Player Scale:** Pre-launch static attributes strongly predict absolute player volume, reducing test MAE by **27.51%** for Month 1 scale (`1.7994` to `1.3044`) and **27.15%** for Month 6 scale (`1.7176` to `1.2512`).
-* **Top Static Drivers of Player Volume:** Across both M1 and M6 scale models, **initial price (`initial_price_usd`)**, **achievement count (`log1p_achievement_count`)**, and **supported language count (`language_count`)** are the top three predictors (accounting for over 60% of Random Forest feature importance), all positively associated with larger player bases.
-* **Modest Nonlinear Signal for Retention Ratio:** Using L1-loss Random Forest, static attributes consistently outperform the median baseline on both raw retention (`-1.15%` MAE) and log-transformed retention (`-1.87%` MAE), whereas regularized linear models fail to beat the baseline due to extreme right-tail variance.
-* **Content Expansion & UGC Support Retention:** In the log-retention model, **DLC count (`log1p_dlc_count`)** and **Steam Workshop support (`has_workshop`)** exhibit positive associations with retention, whereas higher initial price (`initial_price_usd`) and single-player-only design (`is_singleplayer`) show negative associations—indicating that high-priced single-player titles attract large launch audiences that churn faster after completion.
-* **Complementarity with Post-Launch Signals:** While static product design shapes initial audience scale, its limited standalone lift on retention ratio confirms that early post-launch player trajectory (`M1_M2_decline`) is indispensable for forecasting long-term retention.
+- **Predictive Value for Player Scale:** Static game characteristics reduced test MAE by 27.51% for log-transformed Month 1 player scale and 27.15% for log-transformed Month 6 player scale relative to their respective median baselines.
+- **Important Static Features:** Initial price, achievement count, and supported language count were the three most important features for both player scale targets, together accounting for over 60% of Random Forest feature importance.
+- **Limited Predictive Value for Relative Player Activity:** The absolute-error Random Forest achieved modest MAE reductions of 1.15% for the raw M6/M1 ratio and 1.87% for the log-transformed ratio. Ridge and Lasso did not outperform the corresponding median baselines.
+- **Complementarity with Post-launch Signals:** Static game characteristics were more informative for predicting player scale than relative player activity. Early post-launch player activity may provide additional predictive information.
 
-## 8. Repository Structure (`dataset-b-analysis` Branch)
+These findings represent predictive associations rather than causal effects.
+
+## 8. Repository Structure
 
 ```text
-Early-signals-predict-player-activity/
+dataset_b/
 ├── .gitignore
 ├── 01_dataCollect.py
 ├── 02_dataProcess.py
