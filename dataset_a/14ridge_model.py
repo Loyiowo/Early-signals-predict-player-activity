@@ -14,7 +14,7 @@ from sklearn.metrics import mean_absolute_error
 # 1. LOAD DATA
 # ============================================================
 
-df = pd.read_excel("final_analysis_dataset.xlsx")
+df = pd.read_excel("../dataset_b/data/final_analysis_dataset.xlsx")
 
 print("=" * 60)
 print("IS507 PROJECT 7 - RIDGE REGRESSION")
@@ -443,7 +443,7 @@ results["Absolute_Error"] = (
 
 results.to_csv(
 
-    "ridge_predictions_final.csv",
+    "result/ridge_predictions_final.csv",
 
     index=False
 
@@ -456,7 +456,7 @@ results.to_csv(
 
 coef_table.to_csv(
 
-    "ridge_coefficients_final.csv",
+    "result/ridge_coefficients_final.csv",
 
     index=False
 
@@ -489,7 +489,7 @@ summary = pd.DataFrame({
 
 summary.to_csv(
 
-    "ridge_summary_final.csv",
+    "result/ridge_summary_final.csv",
 
     index=False
 
@@ -524,7 +524,7 @@ plt.tight_layout()
 
 plt.savefig(
 
-    "ridge_mae_comparison_final.png",
+    "result/ridge_mae_comparison_final.png",
 
     dpi=300
 
@@ -598,7 +598,7 @@ plt.tight_layout()
 
 plt.savefig(
 
-    "ridge_actual_vs_predicted_final.png",
+    "result/ridge_actual_vs_predicted_final.png",
 
     dpi=300
 
@@ -635,23 +635,23 @@ print(
 )
 
 print(
-    "ridge_summary_final.csv"
+    "result/ridge_summary_final.csv"
 )
 
 print(
-    "ridge_predictions_final.csv"
+    "result/ridge_predictions_final.csv"
 )
 
 print(
-    "ridge_coefficients_final.csv"
+    "result/ridge_coefficients_final.csv"
 )
 
 print(
-    "ridge_mae_comparison_final.png"
+    "result/ridge_mae_comparison_final.png"
 )
 
 print(
-    "ridge_actual_vs_predicted_final.png"
+    "result/ridge_actual_vs_predicted_final.png"
 )# ============================================================
 # 19. ROBUSTNESS CHECKS
 # ============================================================
@@ -922,7 +922,7 @@ robustness_summary = pd.DataFrame({
 })
 
 robustness_summary.to_csv(
-    "ridge_robustness_summary.csv",
+    "result/ridge_robustness_summary.csv",
     index=False
 )
 
